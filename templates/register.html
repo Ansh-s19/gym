@@ -3,77 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register</title>
+    <title>Register - GymSupps</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
-        body {    
-            background-image: url('../static/images/4722374.jpg');
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('../static/images/4722374.jpg') no-repeat center center fixed;
             background-size: cover;
-            background-position: center;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            
             color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding-top: 100px;
         }
+
+        h1 {
+            margin-top: 60px;
+            font-size: 3rem;
+            text-shadow: 0 4px 6px rgba(0,0,0,0.7);
+        }
+
         form {
-            padding: 20px;
-            border-radius: 4px;
-            width: 350px;
-            margin: 0 auto;
-            margin-bottom: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.425);
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            width: 90%;
+            max-width: 300px;
+            margin-top: 30px;
         }
-        input, button {
+
+        input {
             width: 100%;
             padding: 10px;
             margin: 10px 0;
-            border-radius: 5px;
             border: none;
+            border-radius: 8px;
+            font-size: 1rem;
         }
+
         button {
-            background-color: #4CAF50;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button[type="submit"] {
+            background-color: #1abc9c;
             color: white;
         }
-        a {
+
+        button[type="submit"]:hover {
+            background-color: #16a085;
+        }
+
+        .login-btn {
+            width: 18rem;
+            background-color: #007bff;
             color: white;
+        }
+
+        .login-btn:hover {
+            background-color: #0056b3;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
             text-decoration: none;
         }
-        .ss {
-            height: 20rem;
-        }
-        .b {
-            color: white;
-            width: 100vw;
-            height: 1.5rem;
-            position: relative;
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
             text-align: center;
-            margin-bottom: 20px;
+            padding: 1rem 0;
+            background: rgba(0, 0, 0, 0.6);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            form {
+                padding: 1.5rem;
+            }
         }
     </style>
 </head>
 <body>
-    <h1 style="margin-top: 75px; font-size: 3.2rem; text-shadow:
-    1px 1px 0px #ccc,
-    2px 2px 0px #bbb,
-    3px 3px 0px #aaa,
-    4px 4px 0px #999,
-    5px 5px 0px #888,
-    6px 6px 0px #777,
-    7px 7px 0px #666,
-    8px 8px 7px rgba(0, 0, 0, 0.5);">Register</h1>
 
-    <form class="ss" method="POST" action="/">
-        <input type="text" name="username" placeholder="Username" required><br>
-        <!-- Password Field with Validation -->
-        <input type="password" name="password" placeholder="Password"
-              
-                title="Password must be at least 8 characters long and include at least one lowercase letter, one uppercase letter, one digit, and one special character (@$!%*?&)."><br> 
-        <button type="submit" style="margin-left: 10px;">Register</button>
-        <a href="/login">
-            <button type="button" style="background-color: #007bff; color: white;margin-left: 10px; ">Already A User? Login</button>
-        </a>
+    <h1>Register</h1>
+
+    <form method="POST" action="/">
+    <input type="text" name="username" placeholder="Username" required>
+
+    <input type="password" name="password" placeholder="Password"
+    title="Password must be at least 8 characters long and include at least one lowercase letter, one uppercase letter, one digit, and one special character (@$!%*?&)."
+    required>
+
+    <button type="submit">Register</button>
+
+    <a href="/login">
+    <button type="button" class="login-btn">Already a User Login</button>
+    </a>
     </form>
 
-    <footer class="b" style="position: fixed; bottom: 0;">
+    <footer>
         <p>&copy; 2024 GymSupps | All Rights Reserved.</p>
     </footer>
+
 </body>
 </html>
